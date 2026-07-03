@@ -554,6 +554,7 @@
         <a href="#api-spec">API 스펙</a>
         <a href="#request">조회 요청</a>
         <a href="#response">응답 확인</a>
+        <a href="#response-use-field">응답 활용 동의 필드</a>
         <a href="#handoff">전달 체크리스트</a>
       </nav>
     </aside>
@@ -935,7 +936,8 @@
       "answers": [],
       "optionalAgreements": [],
       "channelAddStatus": "-",
-      "inflowSource": "기타"
+      "inflowSource": "기타",
+      "kakaoResponseUse": "Y"
     }
   ],
   "hasNext": false,
@@ -944,6 +946,18 @@
           </div>
           <div class="notice">
             응답 결과에는 전화번호, 이메일, 주소 등 개인정보가 포함될 수 있습니다. 저장 기간, 접근 권한, 다운로드 로그를 내부 보안 기준에 맞춰 관리합니다.
+          </div>
+          <div class="tip" id="response-use-field">
+            <h4>신규 응답 필드: <code>kakaoResponseUse</code></h4>
+            <p>
+              응답 결과 조회 API에 <code>kakaoResponseUse</code> 필드가 추가되었습니다.
+              이 필드는 참여형 광고 개선을 위한 응답 활용 동의 여부를 의미하며, 해당 동의를 사용하는 폼에서만 응답에 포함됩니다.
+            </p>
+            <ul>
+              <li><code>"kakaoResponseUse": "Y"</code>: 응답 활용에 동의한 응답</li>
+              <li><code>"kakaoResponseUse": "N"</code>: 응답 활용에 동의하지 않은 응답</li>
+              <li>필드가 내려오지 않는 경우: 해당 폼에서 응답 활용 동의 항목을 사용하지 않는 케이스로 처리합니다.</li>
+            </ul>
           </div>
         </article>
       </section>
@@ -969,6 +983,10 @@
           <div class="check">
             <strong>광고계정 ID·폼 ID 전달 완료</strong>
             <span>API 요청에 사용할 <code>adAccountId</code>와 <code>formId</code>가 확인되었습니다.</span>
+          </div>
+          <div class="check">
+            <strong>응답 활용 동의 필드 처리 확인</strong>
+            <span>응답 데이터에 <code>kakaoResponseUse</code>가 포함되면 <code>Y</code>/<code>N</code> 값으로 응답 활용 동의 여부를 저장·처리합니다.</span>
           </div>
         </div>
       </section>
